@@ -1,0 +1,32 @@
+{
+  "name": "admission-crm",
+  "version": "1.0.0",
+  "description": "Complete Admission Management & CRM System",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seeds/seedData.js",
+    "seed:atlas": "node seeds/seedData.js"
+  },
+  "keywords": [
+    "admission",
+    "crm",
+    "management"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "ejs": "^3.1.8",
+    "express-session": "^1.17.3",
+    "bcryptjs": "^2.4.3",
+    "express-validator": "^7.0.0",
+    "dotenv": "^16.0.3",
+    "method-override": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}

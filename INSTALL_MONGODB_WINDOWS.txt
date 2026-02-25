@@ -1,0 +1,210 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                  INSTALL MONGODB ON WINDOWS                             ║
+║                     Complete Step-by-Step Guide                         ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+
+📥 METHOD 1: Using MongoDB Community Edition (Recommended)
+═══════════════════════════════════════════════════════════════════════════
+
+Step 1: Download MongoDB Community Edition
+──────────────────────────────────────────
+1. Go to: https://www.mongodb.com/try/download/community
+2. Select:
+   ├─ Platform: Windows (64-bit)
+   ├─ Package: MSI
+   └─ Version: Latest (6.0 or higher)
+3. Click "Download"
+4. Wait for file to download (About 180 MB)
+
+
+Step 2: Run the Installer
+──────────────────────────
+1. Open the downloaded .msi file
+2. Click "Next" at the welcome screen
+3. Accept the license agreement
+4. Keep default settings and click "Next"
+
+Installation Path (default):
+   C:\Program Files\MongoDB\Server\[version]
+
+
+Step 3: Complete Installation
+──────────────────────────────
+1. Continue clicking "Next" through the installer
+2. On "Service Configuration" screen:
+   ✓ Check: "Install MongoDB as a Service"
+   ✓ Check: "Run service as Network Service user"
+   ✓ Keep "Service Name" as: MongoDB
+3. Click "Install"
+4. Wait for installation to complete (1-2 minutes)
+5. Click "Finish"
+
+
+Step 4: Verify Installation
+─────────────────────────────
+Open PowerShell and run:
+   mongod --version
+
+Expected output:
+   db version vX.X.X
+   ...
+
+
+📍 OPTIONAL: Create Data Directory
+═══════════════════════════════════════════════════════════════════════════
+
+By default, MongoDB stores data in: C:\data\db
+
+To create this directory:
+
+Option A: Via PowerShell (as Administrator)
+────────────────────────────────────────────
+1. Open PowerShell as Administrator
+   (Right-click → Run as Administrator)
+2. Run:
+   mkdir C:\data\db
+
+
+Option B: Via Windows Explorer
+────────────────────────────────
+1. Open File Explorer
+2. Navigate to: C:\ (root)
+3. Create folder named "data"
+4. Inside "data", create folder named "db"
+5. Result: C:\data\db
+
+
+🚀 START MONGODB SERVICE
+═══════════════════════════════════════════════════════════════════════════
+
+DATABASE STARTS AUTOMATICALLY
+MongoDB runs as a Windows Service and starts automatically on boot.
+
+To verify it's running:
+
+Option A: Check Windows Task Manager
+─────────────────────────────────────
+1. Open Task Manager (Ctrl+Shift+Esc)
+2. Go to "Services" tab
+3. Look for "MongoDB" service
+4. Status should say "Running"
+
+
+Option B: Check via PowerShell
+───────────────────────────────
+1. Open PowerShell
+2. Run:
+   Get-Service MongoDB
+
+Expected output:
+   Status   Name               DisplayName
+   ------   ----               -----------
+   Running  MongoDB            MongoDB
+
+
+Option C: Manual Start (if not running)
+────────────────────────────────────────
+1. Open PowerShell as Administrator
+2. Run:
+   Start-Service MongoDB
+
+Or check in Services (Windows key → "Services" → find MongoDB)
+
+
+🧪 TEST CONNECTION
+═══════════════════════════════════════════════════════════════════════════
+
+Open PowerShell and run:
+   mongosh
+
+Expected output:
+   ... connection established successfully
+   
+   test> 
+
+This shows you're connected to MongoDB locally.
+
+Type: exit
+To close the connection.
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+NOW RUN YOUR APPLICATION
+═══════════════════════════════════════════════════════════════════════════
+
+1. Verify MongoDB is running (Get-Service MongoDB should show "Running")
+
+2. In PowerShell, go to your project:
+   cd "c:\interview round 1\admission-crm"
+
+3. Seed database:
+   npm run seed
+
+4. Start application:
+   npm start
+
+5. Open browser:
+   http://localhost:3000
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+📋 METHOD 2: Using Chocolatey (Alternative)
+═══════════════════════════════════════════════════════════════════════════
+
+If you have Chocolatey installed:
+
+Step 1: Open PowerShell as Administrator
+Step 2: Run:
+   choco install mongodb-community
+
+Step 3: Wait for installation
+Step 4: MongoDB service should start automatically
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+Problem: "mongod is not recognized"
+───────────────────────────────────
+Solution:
+1. MongoDB is not in PATH
+2. Reinstall MongoDB
+3. Or restart PowerShell after installation
+
+Problem: Service won't start
+─────────────────────────────
+1. Check C:\data\db folder exists
+2. Verify permissions on data folder
+3. Try: Start-Service MongoDB (as Admin)
+
+Problem: Port 27017 already in use
+──────────────────────────────────
+1. Another MongoDB instance is running
+2. Or another app is using port 27017
+3. Stop the other service or:
+   mongod --port 27018 (use different port)
+
+Problem: Can't create C:\data\db
+────────────────────────────────
+1. Run PowerShell as Administrator
+2. Try: mkdir C:\data\db
+3. Or create manually in Explorer
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+✅ NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════
+
+1. ✓ Install MongoDB using Method 1 above
+2. ✓ Verify service is running: Get-Service MongoDB
+3. ✓ Run seed: npm run seed
+4. ✓ Start app: npm start
+5. ✓ Open http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════════════

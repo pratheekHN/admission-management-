@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Matrix</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; margin-top: 70px; }
+    .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  </style>
+</head>
+<body>
+  <%- include('../partials/navbar.ejs') %>
+
+  <div class="container mt-4">
+    <h2>Seat Matrix</h2>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Create Seat Matrix</h5>
+      </div>
+      <div class="card-body">
+        <form id="seatMatrixForm">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Program</label>
+              <select class="form-select" id="program" required>
+                <option value="">Select Program</option>
+                <% programs.forEach(prog => { %>
+                  <option value="<%= prog._id %>"><%= prog.name %> (<%= prog.totalIntake %> seats)</option>
+                <% }); %>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Academic Year</label>
+              <select class="form-select" id="academicYear" required>
+                <option value="">Select Year</option>
+                <% academicYears.forEach(year => { %>
+                  <option value="<%= year._id %>"><%= year.year %></option>
+                <% }); %>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <label class="form-label">KCET Total</label>
+              <input type="number" class="form-control" id="kcetTotal" required min="0">
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label">COMEDK Total</label>
+              <input type="number" class="form-control" id="comed_total" required min="0">
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label">Management Total</label>
+              <input type="number" class="form-control" id="managementTotal" required min="0">
+            </div>
+            <div class="col-md-3 mb-3">
+              <label class="form-label">Supernumerary</label>
+              <input type="number" class="form-control" id="supernumerarySeats" value="0" min="0">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Seat Matrix</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h5>Seat Matrices</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Year</th>
+              <th>KCET</th>
+              <th>COMEDK</th>
+              <th>Management</th>
+              <th>Supernumerary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if(seatMatrices && seatMatrices.length) { %>
+              <% seatMatrices.forEach(matrix => { %>
+                <tr>
+                  <td><%= matrix.program.name %></td>
+                  <td><%= matrix.academicYear.year %></td>
+                  <td><span class="badge bg-success"><%= matrix.quotas.kcet.filled %>/<%= matrix.quotas.kcet.total %></span></td>
+                  <td><span class="badge bg-info"><%= matrix.quotas.comedk.filled %>/<%= matrix.quotas.comedk.total %></span></td>
+                  <td><span class="badge bg-warning"><%= matrix.quotas.management.filled %>/<%= matrix.quotas.management.total %></span></td>
+                  <td><%= matrix.supernumerarySeats %></td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr>
+                <td colspan="6" class="text-center text-muted">No seat matrices found</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('seatMatrixForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        program: document.getElementById('program').value,
+        academicYear: document.getElementById('academicYear').value,
+        kcetTotal: document.getElementById('kcetTotal').value,
+        comedk_total: document.getElementById('comed_total').value,
+        managementTotal: document.getElementById('managementTotal').value,
+        supernumerarySeats: document.getElementById('supernumerarySeats').value
+      };
+
+      const response = await fetch('/seat-matrix', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        alert(result.message);
+        location.reload();
+      } else {
+        alert(result.message);
+      }
+    });
+  </script>
+</body>
+</html>
