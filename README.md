@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Admission Management & CRM System
 
 A complete, production-ready web-based Admission Management & Customer Relationship Management (CRM) system built with Node.js, Express, MongoDB, and EJS.
@@ -435,3 +436,7 @@ Created as a comprehensive admission management solution.
 **Version**: 1.0.0  
 **Last Updated**: February 2025  
 **Status**: Production Ready ✅
+=======
+# admission-management-
+A web-based system to manage program setup, seat quotas, applicant processing, seat allocation with quota validation, admission confirmation, fee tracking, and dashboard monitoring — ensuring no seat overbooking and real-time quota control.
+>>>>>>> e9e2da9bbc54b90e3f0fd23537c0fd77e818430f
